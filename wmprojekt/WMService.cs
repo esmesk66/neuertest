@@ -85,6 +85,12 @@ namespace wmprojekt
             return kopie;
         }
 
+        public Mannschaft getBesteMannschaft()
+        {
+            List<Mannschaft> sortedTabelle = GetTabelle();
+
+            return sortedTabelle[0];
+        }
         public List<Ergebnis> GetErgebnisse()
         {
             return repository.LadeErgebnisse();
