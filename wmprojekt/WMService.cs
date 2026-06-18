@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Reflection;
 
 namespace wmprojekt
 {
@@ -84,7 +85,16 @@ namespace wmprojekt
             }
             return kopie;
         }
-
+        public Mannschaft getTopTorschuetze()
+        {
+            Mannschaft retValue = mannschaften[0];
+            foreach (var item in mannschaften)
+            {
+                if (retValue.Tore > item.Tore)
+                    retValue = item;
+            }
+            return retValue;
+        }
         public Mannschaft getBesteMannschaft()
         {
             List<Mannschaft> sortedTabelle = GetTabelle();
